@@ -25,6 +25,16 @@ impl Site {
     fn url(&self, path: &str) -> String {
         format!("{}/{}", self.base_url, path)
     }
+
+    /// URL for an image: remote URLs pass through, anything else is a path
+    /// under `static/`.
+    fn asset(&self, src: &str) -> String {
+        if src.starts_with("https://") || src.starts_with("http://") {
+            src.to_owned()
+        } else {
+            self.url(src)
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -40,7 +50,20 @@ struct FrontMatter {
 struct Extra {
     repo: Option<String>,
     lang: Option<String>,
+    /// Main image at the top of the project page.
     image: Option<String>,
+    image_alt: Option<String>,
+    /// Small image shown on the project's card.
+    thumb: Option<String>,
+    /// Gallery shown below the text of the project page.
+    #[serde(default)]
+    screenshots: Vec<Screenshot>,
+}
+
+#[derive(Deserialize)]
+struct Screenshot {
+    src: String,
+    alt: String,
 }
 
 struct Project {
@@ -199,6 +222,10 @@ fn project_list(site: &Site, projects: &[Project]) -> Markup {
             @for project in projects {
                 li {
                     a.card href=(project_url(site, project)) {
+                        @if let Some(thumb) = &project.meta.extra.thumb {
+                            // Decorative: the title right below names the project.
+                            img.card-thumb src=(site.asset(thumb)) alt="" loading="lazy";
+                        }
                         span.card-head {
                             span.card-title { (project.meta.title) }
                             @if let Some(lang) = &project.meta.extra.lang {
@@ -228,9 +255,26 @@ fn project_page(site: &Site, project: &Project) -> Markup {
                 }
             }
             @if let Some(image) = &meta.extra.image {
-                img.shot src=(image) alt={ (meta.title) " in use" } loading="lazy";
+                @let alt = match &meta.extra.image_alt {
+                    Some(alt) => alt.clone(),
+                    None => format!("{} in use", meta.title),
+                };
+                img.shot src=(site.asset(image)) alt=(alt);
             }
             (PreEscaped(&project.body))
+            @if !meta.extra.screenshots.is_empty() {
+                h2 { "Screenshots" }
+                div.gallery {
+                    @for shot in &meta.extra.screenshots {
+                        figure {
+                            a href=(site.asset(&shot.src)) {
+                                img src=(site.asset(&shot.src)) alt=(shot.alt) loading="lazy";
+                            }
+                            figcaption { (shot.alt) }
+                        }
+                    }
+                }
+            }
         }
         p.more {
             a href=(site.url("projects/")) { "← All projects" }

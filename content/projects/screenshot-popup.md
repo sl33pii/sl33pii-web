@@ -7,6 +7,15 @@ weight = 6
 repo = "https://github.com/sl33pii/screenshot-popup"
 lang = "Python"
 image = "https://raw.githubusercontent.com/sl33pii/screenshot-popup/HEAD/img/demo.gif"
+thumb = "https://raw.githubusercontent.com/sl33pii/screenshot-popup/HEAD/img/desktop.png"
+
+[[extra.screenshots]]
+src = "https://raw.githubusercontent.com/sl33pii/screenshot-popup/HEAD/img/popup.png"
+alt = "The thumbnail over a terminal"
+
+[[extra.screenshots]]
+src = "https://raw.githubusercontent.com/sl33pii/screenshot-popup/HEAD/img/desktop.png"
+alt = "The thumbnail floating over two tiled terminals"
 +++
 
 KDE's Spectacle shows a little thumbnail in the corner after each screenshot that you
