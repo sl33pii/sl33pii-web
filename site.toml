@@ -1,0 +1,6 @@
+# The deploy workflow overrides base_url with the real GitHub Pages URL
+# (`--base-url`), so this value only matters for a plain `cargo run`.
+base_url = "https://sl33pii.github.io/sl33pii-web"
+title = "sl33pii"
+description = "Small tools for the Linux desktop: niri, Wayland and the Lem editor."
+github = "https://github.com/sl33pii"
