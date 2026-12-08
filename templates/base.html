@@ -9,7 +9,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="{{ get_url(path='/') }}">{{ config.title }}</a>
+    <a class="brand" href="{{ config.base_url | safe }}/">{{ config.title }}</a>
     <nav>
       <a href="{{ get_url(path='@/projects/_index.md') }}">projects</a>
       <a href="{{ config.extra.github }}">github</a>
