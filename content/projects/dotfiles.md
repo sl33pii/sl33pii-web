@@ -1,7 +1,7 @@
 +++
 title = "dotfiles"
 description = "My niri dotfiles: waybar, foot, rofi, dunst, swaylock. Gruvbox."
-weight = 6
+weight = 7
 
 [extra]
 repo = "https://github.com/sl33pii/dotfiles"
