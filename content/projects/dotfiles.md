@@ -6,7 +6,6 @@ weight = 6
 [extra]
 repo = "https://github.com/sl33pii/dotfiles"
 lang = "Shell"
-image = ""
 +++
 
 The configuration behind my desktop: niri as the compositor, waybar, foot, rofi, dunst
