@@ -1,7 +1,7 @@
 +++
 title = "screenshot-popup"
 description = "A draggable screenshot thumbnail for niri, plus a screenshot and OCR script."
-weight = 5
+weight = 6
 
 [extra]
 repo = "https://github.com/sl33pii/screenshot-popup"
