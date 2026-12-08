@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "macros.html" as macros %}
 
 {% block content %}
 <section class="intro">
@@ -8,7 +7,8 @@
 
 {% set projects = get_section(path="projects/_index.md") %}
 <h2>Projects</h2>
-{{ macros::project_list(pages=projects.pages) }}
+{% set pages = projects.pages %}
+{% include "project_list.html" %}
 
 <p class="more"><a href="{{ config.extra.github }}?tab=repositories">More on GitHub →</a></p>
 {% endblock content %}
