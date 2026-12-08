@@ -1,0 +1,15 @@
+{% macro project_list(pages) %}
+<ul class="projects">
+  {% for page in pages %}
+  <li>
+    <a class="card" href="{{ page.permalink }}">
+      <span class="card-head">
+        <span class="card-title">{{ page.title }}</span>
+        {% if page.extra.lang %}<span class="lang">{{ page.extra.lang }}</span>{% endif %}
+      </span>
+      <span class="card-desc">{{ page.description }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro project_list %}
