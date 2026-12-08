@@ -1,6 +1,6 @@
 # The deploy workflow overrides base_url with the real GitHub Pages URL,
 # so this value only matters for local `zola build`.
-base_url = "https://sl33pii.github.io/portfolio"
+base_url = "https://sl33pii.github.io/sl33pii-web"
 title = "sl33pii"
 description = "Small tools for the Linux desktop: niri, Wayland and the Lem editor."
 default_language = "en"
