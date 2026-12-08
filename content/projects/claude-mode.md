@@ -7,6 +7,23 @@ weight = 3
 repo = "https://github.com/sl33pii/claude-mode"
 lang = "Common Lisp"
 image = "https://raw.githubusercontent.com/sl33pii/claude-mode/HEAD/img/demo.gif"
+thumb = "https://raw.githubusercontent.com/sl33pii/claude-mode/HEAD/img/overview.png"
+
+[[extra.screenshots]]
+src = "https://raw.githubusercontent.com/sl33pii/claude-mode/HEAD/img/overview.png"
+alt = "Session list with the detail of a working session"
+
+[[extra.screenshots]]
+src = "https://raw.githubusercontent.com/sl33pii/claude-mode/HEAD/img/waiting.png"
+alt = "A session waiting for a permission"
+
+[[extra.screenshots]]
+src = "https://raw.githubusercontent.com/sl33pii/claude-mode/HEAD/img/all.png"
+alt = "All sessions"
+
+[[extra.screenshots]]
+src = "https://raw.githubusercontent.com/sl33pii/claude-mode/HEAD/img/attach.png"
+alt = "claude attach inside Lem"
 +++
 
 One screen inside Lem that lists every Claude Code session I have running, shows what

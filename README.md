@@ -18,7 +18,9 @@ python3 -m http.server -d public
 - `site.toml`: title, description and base URL.
 - `content/intro.md`: the intro on the home page.
 - `content/projects/*.md`: one file per project. `weight` sets the order; `extra.repo`,
-  `extra.lang` and `extra.image` fill in the card and the project page.
+  `extra.lang` and `extra.image` fill in the card and the project page, `extra.thumb` is
+  the picture on the card, and each `[[extra.screenshots]]` entry (`src`, `alt`) adds to
+  the gallery. Image paths that are not URLs are looked up under `static/`.
 - `src/main.rs`: the generator and every template.
 - `static/`: copied to the site as is; `style.css` lives here.
 
